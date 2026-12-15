@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>성북동, 문장이 머문 골목</title><link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="성북동 문학 산책 코스를 따라 걸으며 다섯 장소의 미션을 해결하고 스탬프를 모으는 모바일 스탬프 투어 페이지. 장소별 문인 이야기, 일러스트 지도, 미션 체크, 퀴즈와 나만의 한 줄 쓰기, 완주 카드가 있다. 흰 바탕에 선 아이콘과 황토색 포인트의 디지털 미션 카드.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAFAF8,#191816);--ink:light-dark(#2F2F2F,#EDE8E0);--sub:light-dark(#7A7670,#A9A39A);--line:light-dark(#E3E0D9,#34312C);--tan:#B49C74;--deep:light-dark(#5B4B33,#D9C3A0);--card:light-dark(#fff,#23211E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto}
+h1,h2{font-family:"Noto Serif KR",serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.hero{padding:40px 22px 0;position:relative}
+.hero small{color:var(--tan);font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(36px,10vw,48px);margin:10px 0 8px}
+.hero p{margin:0;color:var(--sub)}
+.heroimg{margin:24px -22px 0}.heroimg img{display:block;width:100%;height:auto}
+.car{position:relative;margin:24px -22px 0}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;position:relative}
+.slides img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.slides figcaption{position:absolute;left:14px;bottom:14px;background:#2F2F2Fcc;color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.cbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fffe;color:#2F2F2F;font-size:20px;box-shadow:0 2px 8px #0002}
+.cbtn.p{left:10px}.cbtn.n{right:10px}
+.dots{display:flex;gap:8px;justify-content:center;padding:12px 0 0}.dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);padding:0}.dots button.on{background:var(--tan);width:24px;border-radius:5px}
+.prog{background:var(--tan);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:16px}
+.prog b{font-size:30px;font-weight:300;line-height:1}
+.bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .5s}
+</style>
+<section class="hero">
+<small>성북동 문학 스탬프 투어</small>
+<h1>성북동,<br>문장이 머문 골목</h1>
+<p>다섯 작가가 머문 다섯 장소를 걸으며 미션을 해결하고 스탬프를 모아 보세요.</p>
+<figure class="heroimg"><img src="photos/hero.jpg" alt="펜과 수채로 그린 성북동 골목 스케치. 기와 돌담과 감나무, 심우장 이정표를 지나 한양도성 성곽 아래 북정마을 계단으로 걸어가는 사람" width="900" height="1000"></figure>
+</section>
+<div class="prog" aria-live="polite"><b id="cnt">0/5</b><div class="bar"><i id="bar"></i></div><span id="msg">한성대입구역 6번 출구에서 출발</span></div>
+
+<style>
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:26px 18px 8px}
+.st{background:none;border:0;padding:0;color:var(--sub);text-align:center;font-size:13px}
+.st svg{width:100%;max-width:104px;display:block;margin:0 auto}
+.st .ring{fill:var(--card);stroke:var(--line);stroke-width:2}
+.st .ic{opacity:.28;color:var(--ink)}
+.st.on .ring{fill:var(--tan);stroke:var(--tan)}.st.on .ic{opacity:1;color:#fff}.st.on{color:var(--ink);font-weight:700}
+.st.on svg{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.6) rotate(-12deg)}70%{transform:scale(1.08)}100%{transform:none}}
+.st.fin .ring{stroke-dasharray:5 5;stroke:var(--tan)}.st.fin text{fill:var(--tan)}.st.fin.on text{fill:#fff}
+.sec{padding:28px 22px 6px}.sec h2{font-size:24px}.sec p{color:var(--sub);margin:6px 0 0;font-size:15px}
+</style>
+<section class="sec"><h2>나의 스탬프</h2><p>스탬프를 누르면 해당 장소로 이동해요.</p></section>
+<div class="stamps" id="stamps"></div>
+
+<style>
+.map{margin:18px 16px 0;border-radius:18px;overflow:hidden;background:#F4F3EE;color:#3A3A3A}
+.map svg{display:block;width:100%;height:auto}
+.note{font-size:13px;color:var(--sub);padding:8px 22px 0}
+.map .hot{cursor:pointer}.map .hot circle.r{fill:#B49C7433;stroke:#B49C74;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pulse 2s infinite}
+.map .hot:focus{outline:none}.map .hot:focus circle.r{stroke:#2F2F2F;stroke-width:5}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.6}}
+.sheet{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}
+.sheet .box{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:0 0 22px}
+.sheet img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#EFEAE0}
+.sheet .cr{font-size:12.5px;color:var(--sub);padding:6px 18px 0}
+.sheet .in{padding:14px 20px 0}.sheet h3{font-family:"Noto Serif KR",serif;font-size:28px;margin:0}
+.sheet .in p{margin:8px 0 14px;font-size:15.5px}
+.sheet .x{position:absolute;margin:12px;right:max(12px,calc(50% - 268px));top:auto;background:#fffd;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;color:#2F2F2F}
+.sheet .nav{display:flex;gap:8px;padding:0 20px;flex-wrap:wrap}
+</style>
+<section class="sec"><h2>산책 지도</h2><p>도보 약 2~3시간 · 지도의 장소를 누르면 사진과 이야기를 볼 수 있어요.</p></section>
+<div class="map"><svg viewBox="40 200 1090 700" role="img" aria-label="성북동 문학 산책 지도" font-family="Noto Sans KR, sans-serif"><defs><clipPath id="mc"><rect x="40" y="200" width="1090" height="700" rx="24"/></clipPath></defs><rect x="40" y="200" width="1090" height="700" rx="24" fill="#F4F3EE"/><g clip-path="url(#mc)"><ellipse cx="180" cy="293" rx="195.0" ry="130" fill="#ECEBE4"/><ellipse cx="835" cy="267" rx="120.0" ry="80" fill="#ECEBE4"/><path d="M47 297 L107 237 L147 272 L187 242 L247 297" fill="none" stroke="#9A9A9A" stroke-width="2" stroke-linejoin="round"/><text x="137" y="327" font-size="15" fill="#999" text-anchor="middle">북악산 자락</text><circle cx="328" cy="230" r="11" fill="none" stroke="#A9B39C" stroke-width="2"/><path d="M328 241 V250" stroke="#A9B39C" stroke-width="2"/><circle cx="446" cy="246" r="11" fill="none" stroke="#A9B39C" stroke-width="2"/><path d="M446 257 V266" stroke="#A9B39C" stroke-width="2"/><circle cx="306" cy="337" r="11" fill="none" stroke="#A9B39C" stroke-width="2"/><path d="M306 348 V357" stroke="#A9B39C" stroke-width="2"/><circle cx="623" cy="390" r="11" fill="none" stroke="#A9B39C" stroke-width="2"/><path d="M623 401 V410" stroke="#A9B39C" stroke-width="2"/><circle cx="750" cy="470" r="11" fill="none" stroke="#A9B39C" stroke-width="2"/><path d="M750 481 V490" stroke="#A9B39C" stroke-width="2"/><circle cx="201" cy="497" r="11" fill="none" stroke="#A9B39C" stroke-width="2"/><path d="M201 508 V517" stroke="#A9B39C" stroke-width="2"/><circle cx="835" cy="603" r="11" fill="none" stroke="#A9B39C" stroke-width="2"/><path d="M835 614 V623" stroke="#A9B39C" stroke-width="2"/><circle cx="497" cy="337" r="11" fill="none" stroke="#A9B39C" stroke-width="2"/><path d="M497 348 V357" stroke="#A9B39C" stroke-width="2"/><polyline points="74,773 222,720 391,683 560,667 708,747 814,853" fill="none" stroke="#C9BFAE" stroke-width="9" stroke-linecap="round"/><polyline points="74,773 222,720 391,683 560,667 708,747 814,853" fill="none" stroke="#FAFAF8" stroke-width="3" stroke-dasharray="6 6"/><text x="201" y="791" font-size="14" fill="#A39886">한양도성 성곽길</text><polyline points="911,864 771,720 674,597 560,544 446,501 412,416 395,293 378,187" fill="none" stroke="#E0DED6" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><text x="770" y="661" font-size="15" fill="#A8A69C" transform="rotate(-38 770 661)">성북로</text><text x="430" y="363" font-size="15" fill="#A8A69C">선잠로</text><text x="156" y="677" font-size="14" fill="#999">· 북정마을 ·</text><polyline points="885,832 771,720 687,576 560,571 412,608 311,629 277,555 349,507 404,475 412,416 395,293 387,272" fill="none" stroke="#B49C74" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/><rect x="859" y="816" width="52" height="32" rx="16" fill="#3A3A3A"/><text x="885" y="837" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4호선</text><text x="919" y="830" font-size="16" fill="#3A3A3A" font-weight="700">한성대입구역</text><text x="919" y="850" font-size="13" fill="#999">6번 출구 · START</text><g transform="translate(656.7766247653134,513.9998999997732) scale(0.5)"><g fill="none" stroke="#3A3A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 95 V45 H100 V95"/><path d="M10 45 L60 15 L110 45"/><path d="M40 95 V62 H80 V95"/><path d="M20 70 H40 M80 70 H100"/><path d="M5 95 H115"/></g></g><circle cx="687" cy="576" r="15" fill="#3A3A3A"/><text x="687" y="581" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">01</text><text x="709" y="602" font-size="17" fill="#3A3A3A" font-weight="700">방우산장</text><g transform="translate(280.67263795990897,567.3329000000278) scale(0.5)"><g fill="none" stroke="#3A3A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M25 95 V55 Q25 48 32 48 H88 Q95 48 95 55 V95"/><path d="M38 64 H82 M38 74 H82 M38 84 H70"/><path d="M52 48 Q50 30 62 26 Q70 24 74 30 L82 28 L76 34 Q80 44 70 48"/><circle cx="66" cy="31" r="1.4" fill="#3A3A3A"/><path d="M5 95 H115"/></g></g><circle cx="311" cy="629" r="15" fill="#3A3A3A"/><text x="311" y="634" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">02</text><text x="171" y="655" font-size="17" fill="#3A3A3A" font-weight="700">비둘기공원</text><g transform="translate(246.865538022412,492.666699999823) scale(0.5)"><g fill="none" stroke="#3A3A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48 Q30 42 60 22 Q90 42 112 48"/><path d="M14 50 Q60 40 106 50"/><path d="M22 52 V95 M98 52 V95"/><path d="M48 95 V66 H72 V95 M60 66 V95"/><path d="M30 62 H42 V76 H30Z M78 62 H90 V76 H78Z"/><path d="M5 95 H115"/></g></g><circle cx="277" cy="555" r="15" fill="#3A3A3A"/><text x="277" y="560" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">03</text><text x="157" y="531" font-size="17" fill="#3A3A3A" font-weight="700">심우장</text><g transform="translate(373.6421627883259,412.6671999998199) scale(0.5)"><g fill="none" stroke="#3A3A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 50 Q28 44 52 28 Q76 44 98 50"/><path d="M14 52 V95 M90 52 V95"/><path d="M14 74 H90"/><path d="M30 74 V95 M52 74 V95 M74 74 V95"/><path d="M98 78 H116 V86 Q116 94 107 94 Q98 94 98 86Z"/><path d="M104 72 Q101 67 104 62 M110 72 Q107 67 110 62"/><path d="M5 95 H96"/></g></g><circle cx="404" cy="475" r="15" fill="#3A3A3A"/><text x="404" y="480" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">04</text><text x="434" y="481" font-size="17" fill="#3A3A3A" font-weight="700">수연산방</text><g transform="translate(356.7386128195774,210.00179999991332) scale(0.5)"><g fill="none" stroke="#3A3A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 46 Q20 44 36 36 L60 20 L84 36 Q100 44 116 46"/><path d="M12 48 Q60 38 108 48"/><path d="M24 50 V95 M96 50 V95"/><path d="M44 95 V60 H76 V95"/><path d="M60 60 V95"/><circle cx="60" cy="10" r="4"/><path d="M60 14 V20"/><path d="M5 95 H115"/></g></g><circle cx="387" cy="272" r="15" fill="#3A3A3A"/><text x="387" y="277" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">05</text><text x="421" y="262" font-size="17" fill="#3A3A3A" font-weight="700">길상사</text><g transform="translate(1080,260)"><circle r="26" fill="none" stroke="#9A9A9A" stroke-width="1.5"/><path d="M0 -20 L7 6 L0 0 L-7 6Z" fill="#3A3A3A"/><text y="-34" font-size="14" text-anchor="middle" fill="#3A3A3A" font-weight="700">N</text></g><g transform="translate(680,850)"><path d="M0 0 V8 H96 V0" fill="none" stroke="#3A3A3A" stroke-width="2"/><text x="48" y="28" font-size="13" text-anchor="middle" fill="#777">200m</text></g></g><g class="hot" data-k="0" tabindex="0" role="button" aria-label="01 방우산장 사진 보기"><circle class="r" cx="687" cy="554" r="40"/></g><g class="hot" data-k="1" tabindex="0" role="button" aria-label="02 비둘기공원 사진 보기"><circle class="r" cx="311" cy="607" r="40"/></g><g class="hot" data-k="2" tabindex="0" role="button" aria-label="03 심우장 사진 보기"><circle class="r" cx="277" cy="533" r="40"/></g><g class="hot" data-k="3" tabindex="0" role="button" aria-label="04 수연산방 사진 보기"><circle class="r" cx="404" cy="453" r="40"/></g><g class="hot" data-k="4" tabindex="0" role="button" aria-label="05 길상사 사진 보기"><circle class="r" cx="387" cy="250" r="40"/></g></svg></div>
+<p class="note">실제 위치를 바탕으로 그린 일러스트 지도예요. 정확한 길은 지도 앱으로 확인해 주세요.</p>
+
+<style>
+.list{padding:10px 16px 0;display:grid;gap:14px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:16px}
+.pl summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;min-height:44px}
+.pl summary::-webkit-details-marker{display:none}
+.pl .num{font-size:28px;font-weight:300;width:36px;color:var(--tan)}
+.pl .pic{width:58px;height:48px;color:var(--ink);flex:none}
+.pl h3{margin:0;font-size:19px}.pl .who{font-size:13px;color:var(--sub)}
+.pl .chk{margin-left:auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:16px}
+.pl.done .chk{background:var(--tan);border-color:var(--tan)}
+.body{padding:0 18px 18px}
+.body p{margin:0 0 14px;font-size:15.5px}
+.ms{border:2px solid var(--tan);border-radius:14px;padding:14px}
+.ms b{display:block;color:var(--deep);font-size:13px}
+.ms div{font-weight:700;margin:2px 0 12px}
+.ms input,.ms textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.go{background:var(--tan);color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:44px;font-weight:700}
+.ghost{background:none;border:1px solid var(--line);color:var(--sub);border-radius:999px;padding:11px 18px;min-height:44px}
+.opts{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.opts button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.opts .ok{background:var(--tan);color:#fff;border-color:var(--tan)}.opts .no{border-color:#C45B4A;color:#C45B4A}
+.fb{font-size:14px;color:var(--deep);min-height:1em;margin:0 0 8px}
+.saved{font-size:14px;color:var(--sub);margin:10px 0 0}
+</style>
+<style>
+.tl{padding:14px 18px 0;display:grid}
+.tl .row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.tl .pin{width:44px;display:flex;flex-direction:column;align-items:center}
+.tl .pin b{width:36px;height:36px;border-radius:50%;background:var(--tan);color:#fff;display:grid;place-items:center;font-size:14px}
+.tl .pin i{flex:1;width:0;border-left:3px dotted var(--tan);margin:4px 0;min-height:18px}
+.tl .tst b{font-size:17px}.tl .tst span{display:block;font-size:14px;color:var(--sub)}.tl .tst span.hr{display:inline-block}
+.tl .walk{font-size:13.5px;color:var(--deep);padding:6px 0 14px}
+.tl .hr{display:inline-block;margin-top:4px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink)}
+</style>
+<section class="sec"><h2>코스 안내</h2><p>걷는 시간은 대략적인 예상이에요. 운영 시간은 방문 전에 한 번 더 확인해 주세요.</p></section>
+<div class="tl" id="tl"></div>
+<section class="sec"><h2>다섯 개의 미션</h2><p>장소에 도착하면 이야기를 읽고 미션을 해결해 주세요.</p></section>
+<div class="list" id="list"></div>
+
+<style>
+.end{margin:30px 16px 0;background:var(--tan);color:#fff;border-radius:20px;padding:24px 20px}
+.end h2{font-size:26px;margin-bottom:8px}.end p{margin:0 0 14px;opacity:.95}
+.end textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:0;border-radius:12px;min-height:88px;resize:vertical;background:#fff;color:#2F2F2F}
+.end .go{background:#fff;color:var(--deep);margin-top:10px}
+.lock{opacity:.6}
+.card{margin:18px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:center}
+.card small{color:var(--tan);font-weight:700}
+.card q{display:block;font-family:"Noto Serif KR",serif;font-size:22px;line-height:1.5;margin:14px 0}
+.card .mini{display:flex;justify-content:center;gap:6px;margin:6px 0 12px}
+.card .mini span{width:34px;height:34px;border-radius:50%;background:var(--tan);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.card p{color:var(--sub);font-size:14px;margin:4px 0}
+footer{padding:30px 22px 40px;font-size:13px;color:var(--sub);text-align:center}
+.reset{background:none;border:0;color:var(--sub);text-decoration:underline;min-height:44px}
+</style>
+<section class="end" id="end"><h2>나만의 성북동 한 줄</h2><p id="endp">다섯 개의 스탬프를 모두 모으면 오늘의 산책을 한 줄로 남길 수 있어요.</p>
+<textarea id="line" maxlength="80" placeholder="오늘 걸으며 떠오른 문장을 적어 주세요"></textarea>
+<button class="go" id="finish">완주 카드 만들기</button></section>
+<div id="cardWrap"></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="box" id="shBox"><button class="x" id="shX" aria-label="닫기">✕</button><img id="shImg" alt=""><p class="cr" id="shCr"></p><div class="in"><small id="shN" style="color:var(--tan);font-weight:700"></small><h3 id="shT"></h3><span class="who" id="shW" style="font-size:14px;color:var(--sub)"></span><p id="shD"></p></div><div class="nav"><button class="go" id="shGo">미션 하러 가기</button><button class="ghost" id="shPrev">이전 장소</button><button class="ghost" id="shNext">다음 장소</button></div></div></div>
+<footer>심우장·수연산방은 운영 시간과 휴무일을 미리 확인해 주세요. 북정마을은 주민이 사는 골목이니 조용히 걸어 주세요.<br><br>한성대학교 문학문화콘텐츠학과 · 문학문화자원의 콘텐츠화 프로젝트 · 기획·디자인 이나정<br><button class="reset" id="reset">기록 초기화</button></footer>
+</main>
+<script>
+{
+const D=[{"n": "01", "name": "방우산장", "k": "bangwoo", "who": "조지훈", "d": "시인 조지훈의 집 이름. 집터 앞 대로변에 기념 조형물이 남아 있다. 해방 뒤 청록파 시인들이 이곳에 모여 『청록집』을 펴냈다.", "m": "방우산장 조형물 앞에서 인증 사진 찍기", "img": "photos/p01.jpg", "alt": "방우산장 풍경 일러스트", "cr": "일러스트 · 실제 장소의 특징을 바탕으로 그렸어요"}, {"n": "02", "name": "비둘기공원", "k": "pigeon", "who": "김광섭", "d": "북정마을 언덕의 작은 공원. 1960년대 개발로 밀려난 존재를 노래한 시 「성북동 비둘기」가 새겨져 있다.", "m": "시비에서 마음에 드는 구절 찾기", "input": "시비에서 고른 구절을 적어 주세요", "img": "photos/p02.jpg", "alt": "비둘기공원 풍경 일러스트", "cr": "일러스트 · 실제 장소의 특징을 바탕으로 그렸어요"}, {"n": "03", "name": "심우장", "k": "simwoo", "who": "한용운", "d": "만해 한용운이 1933년부터 1944년까지 머문 집. 총독부를 등지려 북향으로 지었다고 전해진다.", "m": "대문이 어느 쪽을 향하는지 확인하기", "q": {"ask": "심우장의 대문은 어느 쪽을 향하고 있나요?", "opts": ["남쪽", "북쪽", "동쪽"], "ans": 1}, "img": "photos/p03.jpg", "alt": "심우장 풍경 일러스트", "cr": "일러스트 · 실제 장소의 특징을 바탕으로 그렸어요"}, {"n": "04", "name": "수연산방", "k": "suyeon", "who": "이태준", "d": "상허 이태준이 살며 「달밤」 등을 쓴 한옥. 지금은 찻집으로 운영되어 툇마루에서 차 한 잔을 즐길 수 있다.", "m": "차 한 잔 마시며 이태준의 문장 한 줄 읽기", "opt": true, "img": "photos/p04.jpg", "alt": "수연산방 풍경 일러스트", "cr": "일러스트 · 실제 장소의 특징을 바탕으로 그렸어요"}, {"n": "05", "name": "길상사", "k": "gilsang", "who": "백석·자야", "d": "김영한(자야)이 법정 스님의 『무소유』를 읽고 터를 시주해 세운 절. 젊은 날 시인 백석과의 사랑 이야기가 전해진다.", "m": "자야 김영한의 흔적을 찾아 사진 찍기", "img": "photos/p05.jpg", "alt": "길상사 풍경 일러스트", "cr": "일러스트 · 실제 장소의 특징을 바탕으로 그렸어요"}], I={"bangwoo": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 95 V45 H100 V95\"/><path d=\"M10 45 L60 15 L110 45\"/><path d=\"M40 95 V62 H80 V95\"/><path d=\"M20 70 H40 M80 70 H100\"/><path d=\"M5 95 H115\"/></g>", "pigeon": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M25 95 V55 Q25 48 32 48 H88 Q95 48 95 55 V95\"/><path d=\"M38 64 H82 M38 74 H82 M38 84 H70\"/><path d=\"M52 48 Q50 30 62 26 Q70 24 74 30 L82 28 L76 34 Q80 44 70 48\"/><circle cx=\"66\" cy=\"31\" r=\"1.4\" fill=\"currentColor\"/><path d=\"M5 95 H115\"/></g>", "simwoo": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 48 Q30 42 60 22 Q90 42 112 48\"/><path d=\"M14 50 Q60 40 106 50\"/><path d=\"M22 52 V95 M98 52 V95\"/><path d=\"M48 95 V66 H72 V95 M60 66 V95\"/><path d=\"M30 62 H42 V76 H30Z M78 62 H90 V76 H78Z\"/><path d=\"M5 95 H115\"/></g>", "suyeon": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 50 Q28 44 52 28 Q76 44 98 50\"/><path d=\"M14 52 V95 M90 52 V95\"/><path d=\"M14 74 H90\"/><path d=\"M30 74 V95 M52 74 V95 M74 74 V95\"/><path d=\"M98 78 H116 V86 Q116 94 107 94 Q98 94 98 86Z\"/><path d=\"M104 72 Q101 67 104 62 M110 72 Q107 67 110 62\"/><path d=\"M5 95 H96\"/></g>", "gilsang": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 46 Q20 44 36 36 L60 20 L84 36 Q100 44 116 46\"/><path d=\"M12 48 Q60 38 108 48\"/><path d=\"M24 50 V95 M96 50 V95\"/><path d=\"M44 95 V60 H76 V95\"/><path d=\"M60 60 V95\"/><circle cx=\"60\" cy=\"10\" r=\"4\"/><path d=\"M60 14 V20\"/><path d=\"M5 95 H115\"/></g>"};
+const KEY='seongbuk-walk-v1';
+let S={done:{},notes:{},line:'',fin:false};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cnt=()=>D.filter(d=>S.done[d.n]).length;
+const stampSvg=(k)=>`<svg viewBox="0 0 120 120"><path class="ring" d="M113.0,60.0 L112.9,60.9 L112.5,61.8 L112.0,62.7 L111.2,63.6 L110.3,64.4 L109.3,65.2 L108.2,65.9 L107.0,66.6 L105.9,67.3 L104.8,67.9 L103.8,68.5 L103.0,69.1 L102.3,69.8 L101.8,70.4 L101.5,71.1 L101.4,71.9 L101.5,72.7 L101.8,73.6 L102.2,74.5 L102.8,75.6 L103.4,76.6 L104.0,77.8 L104.7,79.0 L105.3,80.2 L105.8,81.3 L106.1,82.5 L106.4,83.6 L106.4,84.7 L106.3,85.6 L105.9,86.5 L105.3,87.2 L104.6,87.9 L103.6,88.3 L102.6,88.7 L101.4,89.0 L100.1,89.1 L98.8,89.2 L97.4,89.2 L96.1,89.2 L94.9,89.2 L93.7,89.3 L92.7,89.4 L91.8,89.6 L91.0,89.9 L90.4,90.4 L89.9,91.0 L89.6,91.8 L89.4,92.7 L89.3,93.7 L89.2,94.9 L89.2,96.1 L89.2,97.4 L89.2,98.8 L89.1,100.1 L89.0,101.4 L88.7,102.6 L88.3,103.6 L87.9,104.6 L87.2,105.3 L86.5,105.9 L85.6,106.3 L84.7,106.4 L83.6,106.4 L82.5,106.1 L81.3,105.8 L80.2,105.3 L79.0,104.7 L77.8,104.0 L76.6,103.4 L75.6,102.8 L74.5,102.2 L73.6,101.8 L72.7,101.5 L71.9,101.4 L71.1,101.5 L70.4,101.8 L69.8,102.3 L69.1,103.0 L68.5,103.8 L67.9,104.8 L67.3,105.9 L66.6,107.0 L65.9,108.2 L65.2,109.3 L64.4,110.3 L63.6,111.2 L62.7,112.0 L61.8,112.5 L60.9,112.9 L60.0,113.0 L59.1,112.9 L58.2,112.5 L57.3,112.0 L56.4,111.2 L55.6,110.3 L54.8,109.3 L54.1,108.2 L53.4,107.0 L52.7,105.9 L52.1,104.8 L51.5,103.8 L50.9,103.0 L50.2,102.3 L49.6,101.8 L48.9,101.5 L48.1,101.4 L47.3,101.5 L46.4,101.8 L45.5,102.2 L44.4,102.8 L43.4,103.4 L42.2,104.0 L41.0,104.7 L39.8,105.3 L38.7,105.8 L37.5,106.1 L36.4,106.4 L35.3,106.4 L34.4,106.3 L33.5,105.9 L32.8,105.3 L32.1,104.6 L31.7,103.6 L31.3,102.6 L31.0,101.4 L30.9,100.1 L30.8,98.8 L30.8,97.4 L30.8,96.1 L30.8,94.9 L30.7,93.7 L30.6,92.7 L30.4,91.8 L30.1,91.0 L29.6,90.4 L29.0,89.9 L28.2,89.6 L27.3,89.4 L26.3,89.3 L25.1,89.2 L23.9,89.2 L22.6,89.2 L21.2,89.2 L19.9,89.1 L18.6,89.0 L17.4,88.7 L16.4,88.3 L15.4,87.9 L14.7,87.2 L14.1,86.5 L13.7,85.6 L13.6,84.7 L13.6,83.6 L13.9,82.5 L14.2,81.3 L14.7,80.2 L15.3,79.0 L16.0,77.8 L16.6,76.6 L17.2,75.6 L17.8,74.5 L18.2,73.6 L18.5,72.7 L18.6,71.9 L18.5,71.1 L18.2,70.4 L17.7,69.8 L17.0,69.1 L16.2,68.5 L15.2,67.9 L14.1,67.3 L13.0,66.6 L11.8,65.9 L10.7,65.2 L9.7,64.4 L8.8,63.6 L8.0,62.7 L7.5,61.8 L7.1,60.9 L7.0,60.0 L7.1,59.1 L7.5,58.2 L8.0,57.3 L8.8,56.4 L9.7,55.6 L10.7,54.8 L11.8,54.1 L13.0,53.4 L14.1,52.7 L15.2,52.1 L16.2,51.5 L17.0,50.9 L17.7,50.2 L18.2,49.6 L18.5,48.9 L18.6,48.1 L18.5,47.3 L18.2,46.4 L17.8,45.5 L17.2,44.4 L16.6,43.4 L16.0,42.2 L15.3,41.0 L14.7,39.8 L14.2,38.7 L13.9,37.5 L13.6,36.4 L13.6,35.3 L13.7,34.4 L14.1,33.5 L14.7,32.8 L15.4,32.1 L16.4,31.7 L17.4,31.3 L18.6,31.0 L19.9,30.9 L21.2,30.8 L22.6,30.8 L23.9,30.8 L25.1,30.8 L26.3,30.7 L27.3,30.6 L28.2,30.4 L29.0,30.1 L29.6,29.6 L30.1,29.0 L30.4,28.2 L30.6,27.3 L30.7,26.3 L30.8,25.1 L30.8,23.9 L30.8,22.6 L30.8,21.2 L30.9,19.9 L31.0,18.6 L31.3,17.4 L31.7,16.4 L32.1,15.4 L32.8,14.7 L33.5,14.1 L34.4,13.7 L35.3,13.6 L36.4,13.6 L37.5,13.9 L38.7,14.2 L39.8,14.7 L41.0,15.3 L42.2,16.0 L43.4,16.6 L44.4,17.2 L45.5,17.8 L46.4,18.2 L47.3,18.5 L48.1,18.6 L48.9,18.5 L49.6,18.2 L50.2,17.7 L50.9,17.0 L51.5,16.2 L52.1,15.2 L52.7,14.1 L53.4,13.0 L54.1,11.8 L54.8,10.7 L55.6,9.7 L56.4,8.8 L57.3,8.0 L58.2,7.5 L59.1,7.1 L60.0,7.0 L60.9,7.1 L61.8,7.5 L62.7,8.0 L63.6,8.8 L64.4,9.7 L65.2,10.7 L65.9,11.8 L66.6,13.0 L67.3,14.1 L67.9,15.2 L68.5,16.2 L69.1,17.0 L69.8,17.7 L70.4,18.2 L71.1,18.5 L71.9,18.6 L72.7,18.5 L73.6,18.2 L74.5,17.8 L75.6,17.2 L76.6,16.6 L77.8,16.0 L79.0,15.3 L80.2,14.7 L81.3,14.2 L82.5,13.9 L83.6,13.6 L84.7,13.6 L85.6,13.7 L86.5,14.1 L87.2,14.7 L87.9,15.4 L88.3,16.4 L88.7,17.4 L89.0,18.6 L89.1,19.9 L89.2,21.2 L89.2,22.6 L89.2,23.9 L89.2,25.1 L89.3,26.3 L89.4,27.3 L89.6,28.2 L89.9,29.0 L90.4,29.6 L91.0,30.1 L91.8,30.4 L92.7,30.6 L93.7,30.7 L94.9,30.8 L96.1,30.8 L97.4,30.8 L98.8,30.8 L100.1,30.9 L101.4,31.0 L102.6,31.3 L103.6,31.7 L104.6,32.1 L105.3,32.8 L105.9,33.5 L106.3,34.4 L106.4,35.3 L106.4,36.4 L106.1,37.5 L105.8,38.7 L105.3,39.8 L104.7,41.0 L104.0,42.2 L103.4,43.4 L102.8,44.4 L102.2,45.5 L101.8,46.4 L101.5,47.3 L101.4,48.1 L101.5,48.9 L101.8,49.6 L102.3,50.2 L103.0,50.9 L103.8,51.5 L104.8,52.1 L105.9,52.7 L107.0,53.4 L108.2,54.1 L109.3,54.8 L110.3,55.6 L111.2,56.4 L112.0,57.3 L112.5,58.2 L112.9,59.1 L113.0,60.0Z"/>${k?`<g class="ic" transform="translate(27,30) scale(.55)">${I[k]}</g>`:'<text x="60" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#B49C74">나만의</text><text x="60" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#B49C74">한 줄</text>'}</svg>`;
+function stamps(){
+ const el=document.getElementById('stamps');
+ el.innerHTML=D.map(d=>`<button class="st${S.done[d.n]?' on':''}" data-go="${d.n}" aria-label="${d.name} ${S.done[d.n]?'완료':'미완료'}">${stampSvg(d.k)}${d.name}</button>`).join('')+`<button class="st fin${S.fin?' on':''}" data-go="end">${stampSvg('')}완주</button>`;
+}
+function mission(d){
+ const done=S.done[d.n];
+ let x=`<div class="ms"><b>MISSION${d.opt?' · 선택':''}</b><div>${d.m}</div>`;
+ if(d.q){x+=`<div class="opts" role="group" aria-label="${d.q.ask}">${d.q.opts.map((o,i)=>`<button data-q="${d.n}" data-i="${i}" class="${done&&i===d.q.ans?'ok':''}">${o}</button>`).join('')}</div><p class="fb" id="fb${d.n}">${done?'정답! 남쪽의 조선총독부를 등지려 북향으로 지었다고 전해져요.':esc(d.q.ask)}</p>`}
+ if(d.input){x+=`<input id="in${d.n}" placeholder="${d.input}" value="${esc(S.notes[d.n]||'')}">`}
+ if(!d.q||done) x+=`<div class="btns"><button class="go" data-done="${d.n}">${done?'완료 취소':'미션 완료'}</button>${d.opt&&!done?`<button class="ghost" data-done="${d.n}" data-skip="1">건너뛰고 스탬프 받기</button>`:''}</div>`;
+ if(done&&S.notes[d.n]) x+=`<p class="saved">내가 고른 구절: ${esc(S.notes[d.n])}</p>`;
+ return x+'</div>';
+}
+function list(open){
+ document.getElementById('list').innerHTML=D.map(d=>`<details class="pl${S.done[d.n]?' done':''}" id="p${d.n}"${open===d.n?' open':''}><summary><span class="num">${d.n}</span><svg class="pic" viewBox="0 0 120 100">${I[d.k]}</svg><span><h3>${d.name}</h3><span class="who">${d.who}</span></span><span class="chk" aria-hidden="true">${S.done[d.n]?'✓':''}</span></summary><div class="body"><p>${d.d}</p>${mission(d)}</div></details>`).join('');
+}
+function prog(){
+ const c=cnt();document.getElementById('cnt').textContent=c+'/5';document.getElementById('bar').style.width=c*20+'%';
+ const next=D.find(d=>!S.done[d.n]);
+ document.getElementById('msg').textContent=c===5?(S.fin?'완주를 축하해요!':'마지막 한 줄을 남겨 주세요'):(c===0?'한성대입구역 6번 출구에서 출발':'다음 장소: '+next.name);
+ const end=document.getElementById('end');end.classList.toggle('lock',c<5);
+ document.getElementById('finish').disabled=c<5;
+ document.getElementById('endp').textContent=c<5?`스탬프 ${5-c}개를 더 모으면 오늘의 산책을 한 줄로 남길 수 있어요.`:'다섯 개의 스탬프를 모두 모았어요. 오늘 걸으며 떠오른 문장을 남겨 주세요.';
+}
+function card(){
+ const w=document.getElementById('cardWrap');
+ if(!S.fin){w.innerHTML='';return}
+ w.innerHTML=`<div class="card"><small>완주 카드 · 성북동, 문장이 머문 골목</small><q>${esc(S.line)}</q><div class="mini">${D.map(d=>`<span>${d.n}</span>`).join('')}</div><p>${new Date(S.fin).toLocaleDateString('ko-KR')} 성북동 문학 산책 완주</p><p>#성북동문장산책</p><div class="btns" style="justify-content:center;margin-top:12px"><button class="go" id="copy">문구 복사하기</button></div><p id="cpm" aria-live="polite"></p></div>`;
+}
+function all(open){stamps();list(open);prog();card();document.getElementById('line').value=S.line||''}
+all();
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go){const el=document.getElementById(t.dataset.go==='end'?'end':'p'+t.dataset.go);if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth'});return}
+ if(t.dataset.q){const d=D.find(x=>x.n===t.dataset.q),i=+t.dataset.i;if(i===d.q.ans){S.done[d.n]=1;save();all(d.n)}else{t.classList.add('no');document.getElementById('fb'+d.n).textContent='다시 한 번 대문 앞에 서서 방향을 확인해 보세요.'}return}
+ if(t.dataset.done){const n=t.dataset.done,d=D.find(x=>x.n===n);
+  if(S.done[n]){delete S.done[n];S.fin=false}else{if(d.input){const v=document.getElementById('in'+n).value.trim();if(!v){document.getElementById('in'+n).focus();document.getElementById('in'+n).placeholder='구절을 적어야 스탬프를 받을 수 있어요';return}S.notes[n]=v}S.done[n]=1}
+  save();all(n);return}
+ if(t.id==='finish'){const v=document.getElementById('line').value.trim();if(!v){document.getElementById('line').focus();return}S.line=v;S.fin=Date.now();save();all();document.getElementById('cardWrap').scrollIntoView({behavior:'smooth'});return}
+ if(t.id==='copy'){const txt=`"${S.line}"\n성북동, 문장이 머문 골목 완주 #성북동문장산책`;navigator.clipboard.writeText(txt).then(()=>document.getElementById('cpm').textContent='복사했어요. SNS에 붙여 넣어 인증해 주세요.').catch(()=>document.getElementById('cpm').textContent='복사가 안 되면 위 문장을 길게 눌러 복사해 주세요.');return}
+ if(t.id==='reset'){S={done:{},notes:{},line:'',fin:false};save();all();window.scrollTo({top:0,behavior:'smooth'})}
+});
+
+// timeline
+const TL=[{n:'출발',name:'한성대입구역 6번 출구',info:'지하철 4호선',walk:'성북로를 따라 걸어서 약 10분'},
+{n:'01',name:'방우산장',info:'조지훈 · 성북로 길가의 조형물',hr:'상시 개방',walk:'북정마을 골목 오르막, 약 15~20분'},
+{n:'02',name:'비둘기공원',info:'김광섭 · 북정마을 쉼터',hr:'야외 쉼터',walk:'마을 골목 따라 약 5분'},
+{n:'03',name:'심우장',info:'한용운 · 정면 4칸의 북향 한옥',hr:'매일 09:00~18:00',walk:'성북로로 내려와 약 10분'},
+{n:'04',name:'수연산방',info:'이태준 · 한옥 찻집',hr:'월·화 휴무 · 수~금 11:30~17:50 · 주말 ~19:50',walk:'선잠로 오르막, 약 10분'},
+{n:'05',name:'길상사',info:'백석·자야 · 극락전과 길상화 공덕비',hr:'매일 09:00~18:00'}];
+document.getElementById('tl').innerHTML=TL.map((t,i)=>`<div class="row"><div class="pin"><b>${t.n==='출발'?'S':t.n}</b>${i<TL.length-1?'<i></i>':''}</div><div><div class="tst"><b>${t.name}</b><span>${t.info}</span>${t.hr?`<span class="hr">${t.hr}</span>`:''}</div>${t.walk?`<div class="walk">↓ ${t.walk}</div>`:''}</div></div>`).join('');
+let cur=0;const sh=document.getElementById('sheet');
+function openSheet(i){cur=(i+5)%5;const d=D[cur];const g=id=>document.getElementById(id);g('shImg').src=d.img;g('shImg').alt=d.alt;g('shCr').textContent=d.cr;g('shN').textContent=d.n+' · '+(S.done[d.n]?'미션 완료':'미션 전');g('shT').textContent=d.name;g('shW').textContent=d.who;g('shD').textContent=d.d;sh.classList.add('on');g('shX').focus()}
+function closeSheet(){sh.classList.remove('on')}
+document.querySelectorAll('.map .hot').forEach(h=>{h.addEventListener('click',()=>openSheet(+h.dataset.k));h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet(+h.dataset.k)}})});
+document.getElementById('shX').onclick=closeSheet;sh.addEventListener('click',e=>{if(e.target===sh)closeSheet()});
+document.addEventListener('keydown',e=>{if(!sh.classList.contains('on'))return;if(e.key==='Escape')closeSheet();if(e.key==='ArrowRight')openSheet(cur+1);if(e.key==='ArrowLeft')openSheet(cur-1)});
+document.getElementById('shPrev').onclick=()=>openSheet(cur-1);document.getElementById('shNext').onclick=()=>openSheet(cur+1);
+document.getElementById('shGo').onclick=()=>{const n=D[cur].n;closeSheet();const el=document.getElementById('p'+n);el.open=true;el.scrollIntoView({behavior:'smooth'})};
+document.getElementById('line').addEventListener('input',e=>{S.line=e.target.value;save()});
+}
+</script></body></html>
